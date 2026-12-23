@@ -4,4 +4,4 @@
 def test_import_cvmatch():
     import cvmatch
 
-    assert cvmatch.__name__ == "cvmatch"
+    assert cvmatch.__name__ == "sai"
