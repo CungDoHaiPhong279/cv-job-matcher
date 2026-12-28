@@ -1,7 +1,7 @@
 # Plan tổng: công cụ chấm CV theo tin tuyển dụng
 
 Thiết kế: [thiet-ke.md](thiet-ke.md). Plan con chi tiết: [chuẩn bị và chu kỳ 1](plans/chu-ky-1.md).
-Tính theo 4–5 giờ/tuần. Giờ là ước lượng; cuối mỗi chu kỳ so với giờ thật rồi chỉnh chu kỳ sau.
+Tính theo 4–5 giờ/tuần. Giờ là ước lượng từ lúc người làm còn tự viết code; từ 23/12/2026 Claude viết code nên có thể thừa. Cuối mỗi chu kỳ so với giờ thật rồi chỉnh chu kỳ sau.
 
 **Đích 28/02/2027:** repo công khai, demo với dữ liệu mẫu, bảng số liệu trên tập test, và tự giải thích được mọi phần.
 
@@ -73,9 +73,9 @@ Kết quả: demo công khai với dữ liệu mẫu, số liệu cuối trên t
 | Không đủ giờ | Cuối tuần 17/01 chưa xong 1.3 | Giảm dev còn 6 cặp |
 | Gắn nhãn lúc thế này lúc thế khác | Gắn lại 1 cặp sau vài ngày, lệch hơn 1 nhãn | Bổ sung bảng trường hợp khó ở thiết kế mục 3 |
 | Hết lượt gọi Gemini miễn phí | Lỗi 429 | Dùng kết quả đã lưu, chạy tiếp hôm sau |
-| Bí khi tự viết code | Kẹt quá 30 phút | Ghi đã thử gì vào issue, hỏi Claude để được gợi ý |
+| Code chạy nhưng người làm không hiểu | Không trả lời được câu "Tự hỏi" của task | Chưa merge; hỏi Claude giải thích lại bằng ví dụ |
 
-**Thứ tự cắt khi trễ:** giao diện đẹp → ô dán CV thật → số cặp dữ liệu (tối thiểu 6 dev, 4 test). Không cắt bộ đo, kiểm tra câu trích, và việc tự giải thích code.
+**Thứ tự cắt khi trễ:** giao diện đẹp → ô dán CV thật → số cặp dữ liệu (tối thiểu 6 dev, 4 test). Không cắt bộ đo, kiểm tra câu trích, và việc tự giải thích logic.
 
 ## Nhịp làm việc
 
