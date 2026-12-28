@@ -7,7 +7,7 @@ Ký hiệu: **[Bạn chọn]** là điều người làm dự án đã quyết; 
 
 - Sinh viên IT đọc tin tuyển dụng thường sợ không đỗ, sợ không hợp, thấy yêu cầu quá cao so với mình. [Bạn chọn]
 - Nhà tuyển dụng hay ghi nhiều yêu cầu; ứng viên hay ghi vào CV những điều chưa chắc. [Bạn chọn: quan sát cá nhân, chưa kiểm chứng rộng]
-- Người làm muốn một dự án **tự viết từ đầu, tự giải thích được**, đồng thời tập quy trình làm việc nhóm trên GitHub trước khi vào khóa AI Practitioner tháng 3/2027. [Bạn chọn]
+- Người làm muốn một dự án **xây từ đầu, tự giải thích được**, đồng thời tập quy trình làm việc nhóm trên GitHub trước khi vào khóa AI Practitioner tháng 3/2027. [Bạn chọn]
 
 ## 2. Sản phẩm
 
@@ -42,7 +42,7 @@ Nên làm: ghi rõ đã dùng SQL ở dự án nào; thêm trình độ tiếng 
 - Báo "Đạt" mà không có bằng chứng trong CV, hoặc câu trích không có thật.
 - Khuyên người dùng thêm vào CV điều họ không làm.
 - Người dùng hiểu điểm là khả năng đỗ.
-- Người làm không giải thích được code của mình.
+- Người làm không giải thích được logic của công cụ.
 
 ## 3. Quy tắc chấm
 
@@ -169,14 +169,16 @@ Tạm tính **4–5 giờ/tuần, khoảng 27 giờ** cho 6 tuần làm, song so
 | Nghỉ Tết (08/02 – 14/02) | |
 | 3 (15/02 – 28/02) | Bước ①, 6 cặp test có nhãn, giao diện đơn giản với demo mẫu, đo một lần trên test, README |
 
-Trễ thì cắt theo thứ tự: giao diện đẹp → ô dán CV thật → số cặp dữ liệu (tối thiểu 6 dev, 4 test). **Không cắt** bộ đo, bước ③ và việc tự giải thích code.
+Trễ thì cắt theo thứ tự: giao diện đẹp → ô dán CV thật → số cặp dữ liệu (tối thiểu 6 dev, 4 test). **Không cắt** bộ đo, bước ③ và việc tự giải thích logic.
 
 ## 10. Cách làm việc
 
-- Người làm viết code. Claude giải thích, gợi ý, soát PR, không viết hộ. [Bạn chọn, theo quy tắc trong kế hoạch học]
+- Claude viết code và test, chạy thử, rồi giải thích logic. Người làm chạy lệnh, commit, mở và merge PR, gắn nhãn dữ liệu, và quyết định các lựa chọn. [Bạn chọn ngày 23/12/2026, thay cho cách cũ là người làm tự viết code]
+- Người làm gắn nhãn, không giao cho AI: AI vừa chấm vừa làm đáp án thì số đo không còn ý nghĩa.
 - GitHub Projects, GitHub Flow, mỗi lúc một thẻ, hai loại thẻ: Task và Thí nghiệm. [Đề xuất]
-- Task xong khi: chạy được, có test, PR đã soát, tự giải thích được trong 2 phút.
+- Task xong khi: chạy được, có test, CI xanh, người làm đã đọc PR và tự giải thích được trong 2 phút.
 
-## 11. Để người làm tự quyết
+## 11. Quyết khi làm
 
-Tên hàm và cách chia file; câu chữ trong prompt; bố cục chi tiết của giao diện; model Gemini cụ thể (xem hạn mức thật trong AI Studio); nơi đặt demo.
+- Claude chọn và nêu lý do trong PR: tên hàm, cách chia file, câu chữ trong prompt.
+- Người làm quyết: bố cục giao diện, model Gemini cụ thể (xem hạn mức thật trong AI Studio), nơi đặt demo.

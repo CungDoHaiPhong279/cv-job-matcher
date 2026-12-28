@@ -1,7 +1,7 @@
 # Plan con: chuẩn bị (M0) và chu kỳ 1 (M1)
 
-> Người thực hiện là **chủ dự án, tự viết code và test**. Claude giải thích, gợi ý và soát PR, không viết hộ.
-> Plan này ghi những gì đã quyết: tên file, tên hàm, trường hợp phải đúng. Phần thân hàm bạn tự nghĩ.
+> **Claude viết code và test**, chạy thử và giải thích. **Bạn** chạy lệnh, commit, mở và merge PR, gắn nhãn, và phải hiểu logic trước khi merge.
+> Plan này ghi những gì đã quyết: tên file, tên hàm, trường hợp phải đúng. Tiến độ xem trên bảng Projects, các ô đánh dấu trong file này không được cập nhật.
 
 **Mục tiêu:** chấm được một cặp CV và tin bằng dòng lệnh, và biết cách "một prompt" đúng bao nhiêu trên 8 cặp dev.
 **Cách làm:** code thuần trước (điểm, kiểm tra câu trích), rồi tới lớp gọi AI, ghép lại, cuối cùng là đo.
@@ -17,12 +17,13 @@
 - Gắn nhãn **trước** khi xem kết quả AI.
 - Không thêm dòng ghi công AI vào commit hay PR.
 
-**Mỗi task code đều đi theo vòng này:**
-1. Kéo thẻ sang "Đang làm". `git switch main`, `git pull`, rồi `git switch -c <nhánh>`.
-2. Viết test trong bảng "Phải đúng". Chạy, thấy **đỏ**.
-3. Viết code vừa đủ để test **xanh**: `.venv\Scripts\python -m pytest`
-4. Commit, push, mở PR có `Closes #<số issue>`. Kéo thẻ sang "Chờ soát".
-5. Nhắn Claude soát. Sửa, trả lời câu hỏi, rồi merge và xóa nhánh.
+**Mỗi task code đều đi theo vòng này** (lệnh cụ thể ở [huong-dan.md](../huong-dan.md)):
+1. **Bạn:** kéo thẻ sang "Đang làm". `git switch main`, `git pull`, rồi `git switch -c <nhánh>`.
+2. **Claude:** viết test trong bảng "Phải đúng", chạy thấy **đỏ**, rồi viết code cho tới khi **xanh**. Giải thích logic.
+3. **Bạn:** tự chạy lại test: `.\.venv\Scripts\python.exe -m pytest`
+4. **Bạn:** commit, push, mở PR có `Closes #<số issue>`. Kéo thẻ sang "Chờ soát".
+5. **Bạn:** đọc "Files changed", trả lời câu "Tự hỏi" bằng lời của mình trong mô tả PR. **Claude:** kiểm tra CI và câu trả lời.
+6. **Bạn:** merge, xóa nhánh, `git switch main`, `git pull`.
 
 ## Các file
 
@@ -216,7 +217,7 @@ class GeminiClient:                                                     # cài �
 | Thiếu API key | `LLMError` khi khởi tạo |
 | Nội dung `LLMError` | Không chứa API key hay nội dung CV |
 
-Bạn được xem `src/rag/llm.py` của dự án RAG để hiểu ý, nhưng đóng file lại trước khi tự viết.
+Có thể so với `src/rag/llm.py` của dự án RAG để thấy hai cách làm khác nhau ở đâu.
 **Tự hỏi:** vì sao lỗi 400 không nên thử lại?
 
 ### 1.5 Gắn nhãn đủ 8 cặp dev (2 giờ) · nhánh `data/<số>-dev-labels`
@@ -272,7 +273,7 @@ def compute_metrics(pairs: list[tuple[dict[str, Level], dict[str, Level]]]) -> M
 | Hai cặp | Cộng dồn số đếm, không lấy trung bình tỉ lệ |
 | Tập `id` của nhãn và dự đoán khác nhau | `ValueError` |
 
-Tự tính bảng đầu tiên bằng tay ra giấy trước khi viết code.
+Bạn tự tính bảng đầu tiên bằng tay ra giấy trước khi xem kết quả test.
 **Tự hỏi:** hệ thống không bao giờ xếp Đạt thì chỉ số nào đẹp, chỉ số nào lộ ra vấn đề?
 
 ### 1.8 Thí nghiệm: đo cách A trên dev (45 phút) · nhánh `exp/<số>-single-dev`
